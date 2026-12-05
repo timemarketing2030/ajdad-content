@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>استوديو المحتوى — أرض الأجداد</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#3b2416">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="استوديو المحتوى">
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com">
 </head>
@@ -11,12 +17,19 @@
 جاري التحميل...
 <script>
 (function () {
+  if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }
   var API = 'https://script.google.com/macros/s/AKfycbzx1UGy4mn6k6xzwyTjaQbuJuntI0-zMcgLVWnWnKTPgyekMNDnGpNbXKypYZMeFC8efA/exec';
   var KEY = 'ajd_app_html';
+  // روابط التثبيت لازم تفضل في الصفحة بعد ما التطبيق يتكتب مكانها
+  var HEAD = '<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#3b2416"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="استوديو المحتوى">';
   var cached = null;
   try { cached = localStorage.getItem(KEY); } catch (e) {}
+  function withHead(h) {
+    if (/<head(\s[^>]*)?>/i.test(h)) return h.replace(/<head(\s[^>]*)?>/i, function (m) { return m + HEAD; });
+    return HEAD + h;
+  }
   function show(h) {
-    var go = function () { document.open(); document.write(h); document.close(); };
+    var go = function () { document.open(); document.write(withHead(h)); document.close(); };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
   }
   var fresh = fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'app' }) })
