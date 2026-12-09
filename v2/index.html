@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استوديو المحتوى — النسخة الجديدة (تجربة)</title>
+</head>
+<body style="font-family:system-ui,sans-serif;text-align:center;padding-top:80px;color:#7a4a22;background:#f7f3ec">
+جاري التحميل...
+<script>
+// صفحة تجربة النسخة الجديدة (فايربيز) — بتجيب السيستم من السكريبت من غير حفظ على الجهاز
+(function () {
+  var API = 'https://script.google.com/macros/s/AKfycbzx1UGy4mn6k6xzwyTjaQbuJuntI0-zMcgLVWnWnKTPgyekMNDnGpNbXKypYZMeFC8efA/exec';
+  fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'app2' }) })
+    .then(function (r) { return r.text(); })
+    .then(function (h) {
+      if (!h || h.length < 5000) throw new Error('x');
+      document.open(); document.write(h); document.close();
+    })
+    .catch(function () { document.body.textContent = 'النسخة الجديدة لسه مش جاهزة — جرّب كمان شوية'; });
+})();
+</script>
+</body>
+</html>
