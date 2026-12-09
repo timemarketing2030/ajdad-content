@@ -12,6 +12,11 @@
 <meta name="apple-mobile-web-app-title" content="استوديو المحتوى">
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com">
+<!-- مكتبات فايربيز بتتحمّل هنا عادي (مش جوه document.write) عشان المتصفح ما يمنعهاش -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js"></script>
 </head>
 <body style="font-family:system-ui,sans-serif;text-align:center;padding-top:80px;color:#7a4a22;background:#f7f3ec">
 جاري التحميل...
@@ -28,12 +33,14 @@
   try { cached = localStorage.getItem(KEY); } catch (e) {}
   // النسخة القديمة (قبل فايربيز) متتفتحش تاني
   if (cached && cached.indexOf('FB_CONFIG') < 0) { cached = null; try { localStorage.removeItem(KEY); } catch (e) {} }
-  function withHead(h) {
+  function prep(h) {
+    // فايربيز اتحمّل خلاص فوق — نشيل نفس السكريبتات من التطبيق (اللي جوه document.write ممكن تتمنع وتسيب الصفحة فاضية)
+    if (window.firebase && window.firebase.firestore && window.firebase.auth && window.firebase.messaging) h = h.replace(/<script[^>]*src="https:\/\/www\.gstatic\.com\/firebasejs\/[^"]*"[^>]*>\s*<\/script>/g, '');
     if (/<head(\s[^>]*)?>/i.test(h)) return h.replace(/<head(\s[^>]*)?>/i, function (m) { return m + HEAD; });
     return HEAD + h;
   }
   function show(h) {
-    var go = function () { document.open(); document.write(withHead(h)); document.close(); };
+    var go = function () { document.open(); document.write(prep(h)); document.close(); };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
   }
   if (cached) { show(cached); return; }
