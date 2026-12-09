@@ -20,10 +20,14 @@
   if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }
   var API = 'https://script.google.com/macros/s/AKfycbzx1UGy4mn6k6xzwyTjaQbuJuntI0-zMcgLVWnWnKTPgyekMNDnGpNbXKypYZMeFC8efA/exec';
   var KEY = 'ajd_app_html';
+  // تحديث النسخة المحفوظة من جوه الصفحة نفسها (عشان التحديث ما يضيعش لما الصفحة تتكتب من جديد)
+  var UPD = '<script>setTimeout(function(){fetch("' + API + '",{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"app"})}).then(function(r){return r.text();}).then(function(h){try{if(h&&h.length>5000&&h.indexOf("FB_CONFIG")>=0&&h!==localStorage.getItem("' + KEY + '"))localStorage.setItem("' + KEY + '",h);}catch(e){}}).catch(function(){});},4000);<\/script>';
   // روابط التثبيت لازم تفضل في الصفحة بعد ما التطبيق يتكتب مكانها
-  var HEAD = '<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#3b2416"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="استوديو المحتوى">';
+  var HEAD = '<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#3b2416"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="استوديو المحتوى">' + UPD;
   var cached = null;
   try { cached = localStorage.getItem(KEY); } catch (e) {}
+  // النسخة القديمة (قبل فايربيز) متتفتحش تاني
+  if (cached && cached.indexOf('FB_CONFIG') < 0) { cached = null; try { localStorage.removeItem(KEY); } catch (e) {} }
   function withHead(h) {
     if (/<head(\s[^>]*)?>/i.test(h)) return h.replace(/<head(\s[^>]*)?>/i, function (m) { return m + HEAD; });
     return HEAD + h;
@@ -32,20 +36,13 @@
     var go = function () { document.open(); document.write(withHead(h)); document.close(); };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
   }
-  var fresh = fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'app' }) })
-    .then(function (r) { return r.text(); });
-  if (cached) {
-    // افتح النسخة المحفوظة على طول، وحدّثها في الخلفية للمرة الجاية
-    show(cached);
-    fresh.then(function (h) {
-      if (h && h.length > 5000 && h !== cached) { try { localStorage.setItem(KEY, h); } catch (e) {} }
-    }).catch(function () {});
-  } else {
-    fresh.then(function (h) {
+  if (cached) { show(cached); return; }
+  fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'app' }) })
+    .then(function (r) { return r.text(); })
+    .then(function (h) {
       if (h && h.length > 5000) { try { localStorage.setItem(KEY, h); } catch (e) {} }
       show(h);
     }).catch(function () { document.body.textContent = 'حصلت مشكلة في التحميل، حدّث الصفحة'; });
-  }
 })();
 </script>
 </body>
