@@ -32,9 +32,14 @@
   var SSO = '<script>(function(){var O="https://timemarketing2030.github.io";if(window.parent===window)return;var tk=null;'
     + 'function go(){if(!tk||!window.firebase||!firebase.apps||!firebase.apps.length)return setTimeout(go,300);var a=firebase.auth(),u=a.currentUser;'
     + 'if(u&&u.email&&u.email.toLowerCase()===String(tk.email||"").toLowerCase())return;a.signInWithCustomToken(tk.token).then(function(){location.reload()}).catch(function(e){console.warn("mahal sso",e)});}'
-    + 'addEventListener("message",function(e){var d=e.data;if(e.origin!==O||!d||d.type!=="mahal-sso-token"||!d.token)return;tk=d;go();});'
+    // «شوف بعينه» من إدارة المنصة: الاستوديو بيفتح بواجهة العضو ده (وضع العرض بتاع الاستوديو نفسه، مفيش تعديل بيتحفظ)
+    + 'var asDone=false,asN=0;function as(){if(asDone||!tk||!tk.viewAs)return;if(typeof ME==="undefined"||!ME||!ME.roles||typeof viewAs!=="function"||typeof api!=="function")return void(++asN<150&&setTimeout(as,400));asDone=true;if(ME.preview)return;'
+    + 'document.documentElement.classList.add("mahal-as");api("adminTeam").then(function(r){var w=String(tk.viewAs).toLowerCase(),m=((r&&r.team)||[]).filter(function(x){return String(x.email||"").toLowerCase()===w})[0];'
+    + 'if(m)viewAs(m);else{var a=document.getElementById("app");if(a)a.innerHTML="<div class=\\"empty\\">الشخص ده مش في فريق المحتوى، فمالوش شاشة هنا.</div>";}}).catch(function(e){console.warn("mahal as",e)});}'
+    + 'addEventListener("message",function(e){var d=e.data;if(e.origin!==O||!d||d.type!=="mahal-sso-token"||!d.token)return;tk=d;go();as();});'
     + 'parent.postMessage({type:"mahal-sso",app:"studio"},O);})();<\/script>';
-  var HEAD = '<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#3b2416"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="استوديو المحتوى">' + UPD + SSO;
+  var HIDE = '<style>button[data-as]{display:none!important}</style>';
+  var HEAD = HIDE + '<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#3b2416"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="استوديو المحتوى">' + UPD + SSO;
   var cached = null;
   try { cached = localStorage.getItem(KEY); } catch (e) {}
   // النسخة القديمة (قبل فايربيز) متتفتحش تاني
