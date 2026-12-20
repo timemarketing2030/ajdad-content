@@ -28,10 +28,10 @@
   // تحديث النسخة المحفوظة من جوه الصفحة نفسها (عشان التحديث ما يضيعش لما الصفحة تتكتب من جديد)
   var UPD = '<script>setTimeout(function(){fetch("' + API + '",{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"app"})}).then(function(r){return r.text();}).then(function(h){try{if(h&&h.length>5000&&h.indexOf("FB_CONFIG")>=0&&h!==localStorage.getItem("' + KEY + '"))localStorage.setItem("' + KEY + '",h);}catch(e){}}).catch(function(){});},4000);<\/script>';
   // روابط التثبيت لازم تفضل في الصفحة بعد ما التطبيق يتكتب مكانها
-  // دخول واحد من منصة Mahal Comp: لما الاستوديو يفتح جوه المنصة، المنصة بتبعت مفتاح دخول لنفس الشخص فمايحتاجش يسجّل تاني.
+  // دخول واحد من منصة Mahal Comp: لما الاستوديو يفتح جوه المنصة، المنصة بتبعت مفتاح دخول لنفس الشخص فمايحتاجش يسجّل تاني (وبعد الدخول بنعيد تحميل الصفحة عشان الاستوديو بيقرا الدخول مرة واحدة في الأول).
   var SSO = '<script>(function(){var O="https://timemarketing2030.github.io";if(window.parent===window)return;var tk=null;'
     + 'function go(){if(!tk||!window.firebase||!firebase.apps||!firebase.apps.length)return setTimeout(go,300);var a=firebase.auth(),u=a.currentUser;'
-    + 'if(u&&u.email&&u.email.toLowerCase()===String(tk.email||"").toLowerCase())return;a.signInWithCustomToken(tk.token).catch(function(e){console.warn("mahal sso",e)});}'
+    + 'if(u&&u.email&&u.email.toLowerCase()===String(tk.email||"").toLowerCase())return;a.signInWithCustomToken(tk.token).then(function(){location.reload()}).catch(function(e){console.warn("mahal sso",e)});}'
     + 'addEventListener("message",function(e){var d=e.data;if(e.origin!==O||!d||d.type!=="mahal-sso-token"||!d.token)return;tk=d;go();});'
     + 'parent.postMessage({type:"mahal-sso",app:"studio"},O);})();<\/script>';
   var HEAD = '<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#3b2416"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="استوديو المحتوى">' + UPD + SSO;
