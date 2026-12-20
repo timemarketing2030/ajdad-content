@@ -38,7 +38,7 @@
     + 'if(m)viewAs(m);else{var a=document.getElementById("app");if(a)a.innerHTML="<div class=\\"empty\\">الشخص ده مش في فريق المحتوى، فمالوش شاشة هنا.</div>";}}).catch(function(e){console.warn("mahal as",e)});}'
     + 'addEventListener("message",function(e){var d=e.data;if(e.origin!==O||!d||d.type!=="mahal-sso-token"||!d.token)return;tk=d;go();as();});'
     + 'parent.postMessage({type:"mahal-sso",app:"studio"},O);})();<\/script>';
-  var HIDE = '<style>button[data-as]{display:none!important}</style>';
+  var HIDE = '<style>button[data-as]{display:none!important}html.mahal-as #exitAs,html.mahal-as [data-k="@out"]{display:none!important}</style>';
   var HEAD = HIDE + '<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#3b2416"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="استوديو المحتوى">' + UPD + SSO;
   var cached = null;
   try { cached = localStorage.getItem(KEY); } catch (e) {}
