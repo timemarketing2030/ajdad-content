@@ -1,24 +1,36 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>استوديو المحتوى — النسخة الجديدة (تجربة)</title>
-</head>
-<body style="font-family:system-ui,sans-serif;text-align:center;padding-top:80px;color:#7a4a22;background:#f7f3ec">
-جاري التحميل...
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#3b2416">
+<meta name="robots" content="noindex">
+<title>استوديو المحتوى انتقل إلى Mahal Comp</title>
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" href="../icon-192.png">
+<!-- النظام القديم اتنقل لمنصة Mahal Comp يوم 28-12-2026. الكود القديم في تاريخ الريبو (كوميت e5b7bd4). -->
 <script>
-// صفحة تجربة النسخة الجديدة (فايربيز) — بتجيب السيستم من السكريبت من غير حفظ على الجهاز
-(function () {
-  var API = 'https://script.google.com/macros/s/AKfycbzx1UGy4mn6k6xzwyTjaQbuJuntI0-zMcgLVWnWnKTPgyekMNDnGpNbXKypYZMeFC8efA/exec';
-  fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'app2' }) })
-    .then(function (r) { return r.text(); })
-    .then(function (h) {
-      if (!h || h.length < 5000) throw new Error('x');
-      document.open(); document.write(h); document.close();
-    })
-    .catch(function () { document.body.textContent = 'النسخة الجديدة لسه مش جاهزة — جرّب كمان شوية'; });
-})();
+const TO = 'https://timemarketing2030.github.io/mahal-comp/#/ajdad/content';
+// نشيل الـ service workers بتاعة الصفحة دي بس (الدومين مشترك مع المنصة)
+if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations()
+  .then(l => l.forEach(r => { if (new URL(r.scope).pathname.startsWith('/ajdad-content/')) r.unregister(); })).catch(() => {});
+// نشيل نسخة الاستوديو القديم المتخزنة على الجهاز
+try { localStorage.removeItem('ajd_app_html'); } catch (e) {}
+// لو الصفحة مفتوحة جوه إطار مانحوّلش جواه، والزرار بيفتح المنصة في الصفحة كلها
+if (window.top === window.self) location.replace(TO);
 </script>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f5efe6;color:#2a1a10;font:17px/1.7 system-ui,sans-serif;text-align:center}
+main{padding:24px;max-width:420px}
+h1{font-size:22px;margin:0 0 8px}
+a{display:inline-block;margin-top:14px;padding:12px 22px;border-radius:12px;background:#7a4a1f;color:#fff;text-decoration:none;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<h1>استوديو المحتوى انتقل إلى المنصة</h1>
+<p>الأفكار والخطة والكامبينات والميديا موجودة هناك. ادخل بنفس إيميلك.</p>
+<a href="https://timemarketing2030.github.io/mahal-comp/#/ajdad/content" target="_top">افتح استوديو المحتوى</a>
+</main>
 </body>
 </html>
