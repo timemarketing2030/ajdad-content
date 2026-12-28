@@ -1,67 +1,36 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>استوديو المحتوى — أرض الأجداد</title>
-<link rel="manifest" href="manifest.json">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#3b2416">
+<meta name="robots" content="noindex">
+<title>استوديو المحتوى انتقل إلى Mahal Comp</title>
+<link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="استوديو المحتوى">
-<link rel="preconnect" href="https://script.google.com">
-<link rel="preconnect" href="https://script.googleusercontent.com">
-<!-- مكتبات فايربيز بتتحمّل هنا عادي (مش جوه document.write) عشان المتصفح ما يمنعهاش -->
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js"></script>
-</head>
-<body style="font-family:system-ui,sans-serif;text-align:center;padding-top:80px;color:#7a4a22;background:#f7f3ec">
-جاري التحميل...
+<!-- النظام القديم اتنقل لمنصة Mahal Comp يوم 28-12-2026. الكود القديم في تاريخ الريبو (كوميت e5b7bd4). -->
 <script>
-(function () {
-  if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }
-  var API = 'https://script.google.com/macros/s/AKfycbzx1UGy4mn6k6xzwyTjaQbuJuntI0-zMcgLVWnWnKTPgyekMNDnGpNbXKypYZMeFC8efA/exec';
-  var KEY = 'ajd_app_html';
-  // تحديث النسخة المحفوظة من جوه الصفحة نفسها (عشان التحديث ما يضيعش لما الصفحة تتكتب من جديد)
-  var UPD = '<script>setTimeout(function(){fetch("' + API + '",{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"app"})}).then(function(r){return r.text();}).then(function(h){try{if(h&&h.length>5000&&h.indexOf("FB_CONFIG")>=0&&h!==localStorage.getItem("' + KEY + '"))localStorage.setItem("' + KEY + '",h);}catch(e){}}).catch(function(){});},4000);<\/script>';
-  // روابط التثبيت لازم تفضل في الصفحة بعد ما التطبيق يتكتب مكانها
-  // دخول واحد من منصة Mahal Comp: لما الاستوديو يفتح جوه المنصة، المنصة بتبعت مفتاح دخول لنفس الشخص فمايحتاجش يسجّل تاني (وبعد الدخول بنعيد تحميل الصفحة عشان الاستوديو بيقرا الدخول مرة واحدة في الأول).
-  var SSO = '<script>(function(){var O="https://timemarketing2030.github.io";if(window.parent===window)return;var tk=null;'
-    + 'function go(){if(!tk||!window.firebase||!firebase.apps||!firebase.apps.length)return setTimeout(go,300);var a=firebase.auth(),u=a.currentUser;'
-    + 'if(u&&u.email&&u.email.toLowerCase()===String(tk.email||"").toLowerCase())return;a.signInWithCustomToken(tk.token).then(function(){location.reload()}).catch(function(e){console.warn("mahal sso",e)});}'
-    // «شوف بعينه» من إدارة المنصة: الاستوديو بيفتح بواجهة العضو ده (وضع العرض بتاع الاستوديو نفسه، مفيش تعديل بيتحفظ)
-    + 'var asDone=false,asN=0;function as(){if(asDone||!tk||!tk.viewAs)return;if(typeof ME==="undefined"||!ME||!ME.roles||typeof viewAs!=="function"||typeof api!=="function")return void(++asN<150&&setTimeout(as,400));asDone=true;if(ME.preview)return;'
-    + 'document.documentElement.classList.add("mahal-as");api("adminTeam").then(function(r){var w=String(tk.viewAs).toLowerCase(),m=((r&&r.team)||[]).filter(function(x){return String(x.email||"").toLowerCase()===w})[0];'
-    + 'if(m)viewAs(m);else{var a=document.getElementById("app");if(a)a.innerHTML="<div class=\\"empty\\">الشخص ده مش في فريق المحتوى، فمالوش شاشة هنا.</div>";}}).catch(function(e){console.warn("mahal as",e)});}'
-    + 'addEventListener("message",function(e){var d=e.data;if(e.origin!==O||!d||d.type!=="mahal-sso-token"||!d.token)return;tk=d;go();as();});'
-    + 'parent.postMessage({type:"mahal-sso",app:"studio"},O);})();<\/script>';
-  var HIDE = '<style>button[data-as]{display:none!important}html.mahal-as #exitAs,html.mahal-as [data-k="@out"]{display:none!important}</style>';
-  var HEAD = HIDE + '<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#3b2416"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="استوديو المحتوى">' + UPD + SSO;
-  var cached = null;
-  try { cached = localStorage.getItem(KEY); } catch (e) {}
-  // النسخة القديمة (قبل فايربيز) متتفتحش تاني
-  if (cached && cached.indexOf('FB_CONFIG') < 0) { cached = null; try { localStorage.removeItem(KEY); } catch (e) {} }
-  function prep(h) {
-    // فايربيز اتحمّل خلاص فوق — نشيل نفس السكريبتات من التطبيق (اللي جوه document.write ممكن تتمنع وتسيب الصفحة فاضية)
-    if (window.firebase && window.firebase.firestore && window.firebase.auth && window.firebase.messaging) h = h.replace(/<script[^>]*src="https:\/\/www\.gstatic\.com\/firebasejs\/[^"]*"[^>]*>\s*<\/script>/g, '');
-    if (/<head(\s[^>]*)?>/i.test(h)) return h.replace(/<head(\s[^>]*)?>/i, function (m) { return m + HEAD; });
-    return HEAD + h;
-  }
-  function show(h) {
-    var go = function () { document.open(); document.write(prep(h)); document.close(); };
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
-  }
-  if (cached) { show(cached); return; }
-  fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'app' }) })
-    .then(function (r) { return r.text(); })
-    .then(function (h) {
-      if (h && h.length > 5000) { try { localStorage.setItem(KEY, h); } catch (e) {} }
-      show(h);
-    }).catch(function () { document.body.textContent = 'حصلت مشكلة في التحميل، حدّث الصفحة'; });
-})();
+const TO = 'https://timemarketing2030.github.io/mahal-comp/#/ajdad/content';
+// نشيل الـ service workers بتاعة الصفحة دي بس (الدومين مشترك مع المنصة)
+if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations()
+  .then(l => l.forEach(r => { if (new URL(r.scope).pathname.startsWith('/ajdad-content/')) r.unregister(); })).catch(() => {});
+// نشيل نسخة الاستوديو القديم المتخزنة على الجهاز
+try { localStorage.removeItem('ajd_app_html'); } catch (e) {}
+// لو الصفحة مفتوحة جوه إطار مانحوّلش جواه، والزرار بيفتح المنصة في الصفحة كلها
+if (window.top === window.self) location.replace(TO);
 </script>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f5efe6;color:#2a1a10;font:17px/1.7 system-ui,sans-serif;text-align:center}
+main{padding:24px;max-width:420px}
+h1{font-size:22px;margin:0 0 8px}
+a{display:inline-block;margin-top:14px;padding:12px 22px;border-radius:12px;background:#7a4a1f;color:#fff;text-decoration:none;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<h1>استوديو المحتوى انتقل إلى المنصة</h1>
+<p>الأفكار والخطة والكامبينات والميديا موجودة هناك. ادخل بنفس إيميلك.</p>
+<a href="https://timemarketing2030.github.io/mahal-comp/#/ajdad/content" target="_top">افتح استوديو المحتوى</a>
+</main>
 </body>
 </html>
